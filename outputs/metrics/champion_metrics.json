@@ -1,0 +1,100 @@
+{
+  "model": "champion_logistic_regression",
+  "features": [
+    "grade",
+    "dti_bucket",
+    "revol_util_raw"
+  ],
+  "revol_util_raw_median_impute_value": 55.5,
+  "n_train": 825546,
+  "n_holdout": 480812,
+  "train_default_rate": 0.18463538070561786,
+  "holdout_default_rate": 0.22881916424714857,
+  "auc": 0.6812901564092892,
+  "ks_statistic": 0.26586129985610213,
+  "calibration_by_decile": [
+    {
+      "decile": 1,
+      "n": 48118,
+      "avg_predicted": 0.050606613806179666,
+      "actual_default_rate": 0.06577580115549275
+    },
+    {
+      "decile": 2,
+      "n": 48068,
+      "avg_predicted": 0.07506448623545615,
+      "actual_default_rate": 0.09738287426146293
+    },
+    {
+      "decile": 3,
+      "n": 48105,
+      "avg_predicted": 0.10942010739522916,
+      "actual_default_rate": 0.15306101236877664
+    },
+    {
+      "decile": 4,
+      "n": 48093,
+      "avg_predicted": 0.1266645271717406,
+      "actual_default_rate": 0.16189466242488512
+    },
+    {
+      "decile": 5,
+      "n": 48039,
+      "avg_predicted": 0.15558173542117618,
+      "actual_default_rate": 0.1976102749849081
+    },
+    {
+      "decile": 6,
+      "n": 48072,
+      "avg_predicted": 0.1890001239359875,
+      "actual_default_rate": 0.24752454651356298
+    },
+    {
+      "decile": 7,
+      "n": 48126,
+      "avg_predicted": 0.21693152629312493,
+      "actual_default_rate": 0.27438390890578895
+    },
+    {
+      "decile": 8,
+      "n": 48034,
+      "avg_predicted": 0.24589322206429828,
+      "actual_default_rate": 0.29385435316650704
+    },
+    {
+      "decile": 9,
+      "n": 48078,
+      "avg_predicted": 0.2971123935417719,
+      "actual_default_rate": 0.34780980906027703
+    },
+    {
+      "decile": 10,
+      "n": 48079,
+      "avg_predicted": 0.40072793382422545,
+      "actual_default_rate": 0.44905260092763993
+    }
+  ],
+  "drift_by_holdout_year": [
+    {
+      "issue_year": 2016,
+      "n": 274711,
+      "avg_predicted": 0.18729050410066125,
+      "actual_default_rate": 0.2427241719479744,
+      "gap": 0.055433667847313156
+    },
+    {
+      "issue_year": 2017,
+      "n": 158910,
+      "avg_predicted": 0.18920824875928993,
+      "actual_default_rate": 0.22899125291045247,
+      "gap": 0.03978300415116254
+    },
+    {
+      "issue_year": 2018,
+      "n": 47191,
+      "avg_predicted": 0.1746695397952685,
+      "actual_default_rate": 0.14729503507024644,
+      "gap": -0.027374504725022064
+    }
+  ]
+}

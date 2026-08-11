@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Champion/Challenger Credit Loss Forecasting — Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+  :root {
+    --surface-1: #fcfcfb; --page: #f9f9f7; --text-primary: #0b0b0b; --text-secondary: #52514e;
+    --muted: #898781; --grid: #e1e0d9; --baseline: #c3c2b7; --blue: #2a78d6; --orange: #eb6834;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page); color: var(--text-primary); margin: 0; padding: 28px 32px 40px;
+  }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .subtitle { color: var(--text-secondary); margin-bottom: 22px; font-size: 14px; }
+  .stats-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+  .stat-tile {
+    background: var(--surface-1); border: 1px solid var(--baseline); border-radius: 10px;
+    padding: 14px 20px; min-width: 148px; flex: 1 1 148px;
+  }
+  .stat-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-value { font-size: 23px; font-weight: 700; margin-top: 5px; }
+  .stat-value.blue { color: var(--blue); }
+  .stat-value.orange { color: var(--orange); }
+  .stat-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .chart-section {
+    background: var(--surface-1); border: 1px solid var(--baseline); border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 22px;
+  }
+  .chart-section h2 { font-size: 16px; margin: 0 0 4px; }
+  .chart-section p.note { color: var(--text-secondary); font-size: 13px; margin: 0 0 12px; }
+  .chart-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .chart-row > div { flex: 1 1 320px; min-width: 0; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  code { background: #eeece5; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>Champion/Challenger Credit Loss Forecasting</h1>
+  <div class="subtitle">LendingClub 2007&ndash;2018 originations &middot; out-of-time vintage validation &middot; full write-up in <code>docs/model_governance.md</code></div>
+
+  <div class="stats-row" id="stats-row"></div>
+
+  <div class="chart-section">
+    <h2>Predicted vs. Actual Default Rate by Vintage</h2>
+    <p class="note">Click legend items to toggle a series. Shaded band = out-of-time holdout (2016&ndash;2018) &mdash; both models drift almost identically there.</p>
+    <div id="chart-backtest" style="height:480px;"></div>
+  </div>
+
+  <div class="chart-section">
+    <h2>Age-Matched Default Rate by Vintage &mdash; the Censoring Investigation</h2>
+    <p class="note">Default rate at the same months-on-book for every vintage. Click a vintage in the legend to isolate it &mdash; 2018 (bold blue) is the lowest at every age, not just the youngest.</p>
+    <div id="chart-age" style="height:520px;"></div>
+  </div>
+
+  <div class="chart-section">
+    <h2>Recalibration Diagnostic &mdash; Before vs. After</h2>
+    <p class="note">Diagnostic only &mdash; this rescales each vintage's predictions using that <em>same</em> vintage's realized outcome, so it is not a deployable forecasting method (see <code>docs/model_governance.md</code> &sect;6). It exists to test whether the drift above is fixable base-rate miscalibration &mdash; it is, for both models.</p>
+    <div class="chart-row">
+      <div id="chart-recal-champion" style="height:420px;"></div>
+      <div id="chart-recal-challenger" style="height:420px;"></div>
+    </div>
+  </div>
+
+  <footer>Generated from <code>outputs/metrics/*.csv</code> (aggregated vintage/decile-level data only &mdash; no loan-level records in this file). See <code>docs/model_governance.md</code> for full methodology and caveats.</footer>
+
+<script>
+const DATA = {"backtest": {"issue_years": [2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018], "actual": [0.2700348432055749, 0.2072712076890931, 0.1369058890361674, 0.140145170295924, 0.1517885916854656, 0.1619727546985965, 0.1559576535873524, 0.1853811837376054, 0.2015869870277334, 0.2427241719479744, 0.2289912529104524, 0.1472950350702464], "champion_predicted": [0.2306931551443744, 0.204796178859837, 0.1629418871637428, 0.166310447001811, 0.1618638447290071, 0.1674604610192908, 0.185513242939656, 0.1913712159415622, 0.1847127134204104, 0.1872905041006612, 0.1892082487592899, 0.1746695397952685], "challenger_predicted": [0.1927958237113261, 0.168007618355836, 0.1443224003911615, 0.1638967457802577, 0.1692037826963244, 0.1653835931062986, 0.1818301186359034, 0.1926375580489123, 0.185977450532646, 0.1835199165791026, 0.186048117033492, 0.1749247748878057]}, "age_curve": {"2007": {"age": [6, 9, 12], "rate": [0.0281923714759535, 0.0514096185737976, 0.0961857379767827]}, "2008": {"age": [6, 9, 12], "rate": [0.0371918094442122, 0.0643543669034684, 0.0902632678646051]}, "2009": {"age": [6, 9, 12], "rate": [0.028024995266048, 0.0433629994319257, 0.0581329293694376]}, "2010": {"age": [6, 9, 12], "rate": [0.0182659328387971, 0.0324639068357661, 0.0476988115179069]}, "2011": {"age": [6, 9, 12], "rate": [0.0201187790617374, 0.0337921826803554, 0.0488927765756641]}, "2012": {"age": [6, 9, 12], "rate": [0.0202747015946184, 0.0362208855659864, 0.0545280791500365]}, "2013": {"age": [6, 9, 12], "rate": [0.0164968030026555, 0.0310946934294657, 0.0471612740516563]}, "2014": {"age": [6, 9, 12], "rate": [0.0180283411634391, 0.0337819198825271, 0.0520394348743151]}, "2015": {"age": [6, 9, 12], "rate": [0.0207245395932034, 0.039660884123535, 0.0604305441764922]}, "2016": {"age": [6, 9, 12], "rate": [0.0249190275478986, 0.0458510106881334, 0.0677129972583314]}, "2017": {"age": [6, 9, 12], "rate": [0.0243879895125783, 0.0426327666548686, 0.0599487351745686]}, "2018": {"age": [6, 9, 12], "rate": [0.0144862742959954, 0.0246484185118758, 0.0332455684936586]}}, "recal": {"champion": {"decile": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "actual": [0.0657758011554927, 0.0973828742614629, 0.1530610123687766, 0.1618946624248851, 0.1976102749849081, 0.2475245465135629, 0.2743839089057889, 0.293854353166507, 0.347809809060277, 0.4490526009276399], "before": [0.0506066138061796, 0.0750644862354561, 0.1094201073952291, 0.1266645271717406, 0.1555817354211761, 0.1890001239359875, 0.2169315262931249, 0.2458932220642982, 0.2971123935417719, 0.4007279338242254], "after": [0.061589902576852, 0.090826877339606, 0.1364527809840269, 0.1583022488177372, 0.1906182200126566, 0.2293362202476853, 0.2625741943983269, 0.2985918586566213, 0.3548979564118606, 0.4695542950339888]}, "challenger": {"decile": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "actual": [0.0485004783494862, 0.0905555208918283, 0.1270772238514174, 0.1611031384538591, 0.1949626671658243, 0.2313803789438655, 0.2700858967159585, 0.3118279569892473, 0.3719972546328071, 0.4806996381182147], "before": [0.0413450265736153, 0.0720979329853488, 0.0976062644037047, 0.1211039078018672, 0.145565478427525, 0.1724729882155933, 0.2039277677372213, 0.243365342681491, 0.3020344292993933, 0.4355975231403287], "after": [0.0514949303870423, 0.0903408530758859, 0.1234627966278103, 0.1527535178744545, 0.18264783514863, 0.2150969055637701, 0.2527219761946536, 0.2992094519506846, 0.3654427227719322, 0.507642100708648]}}, "summary": {"champion_auc": 0.6812901564092892, "champion_ks": 0.26586129985610213, "challenger_auc": 0.7054278244860666, "challenger_ks": 0.2991379299658532, "total_loans": 1306358, "overall_default_rate": 0.20089745689925734, "holdout_n": 480812, "holdout_default_rate": 0.22881916424714857}};
+
+const BLUE = "#2a78d6", ORANGE = "#eb6834", INK = "#0b0b0b", MUTED = "#a9a7a0", BASELINE = "#c3c2b7";
+const GRID = "#e1e0d9";
+
+const baseLayout = {
+  paper_bgcolor: "#fcfcfb", plot_bgcolor: "#fcfcfb",
+  font: { family: "system-ui, -apple-system, 'Segoe UI', sans-serif", color: "#0b0b0b" },
+  margin: { t: 20, r: 20, b: 50, l: 60 },
+  legend: { orientation: "h", y: -0.18 },
+  yaxis: { tickformat: ".0%", gridcolor: GRID, zeroline: false },
+  xaxis: { gridcolor: GRID, zeroline: false },
+  hovermode: "x unified",
+};
+const config = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ["lasso2d", "select2d"] };
+
+// --- summary stat tiles ---
+const s = DATA.summary;
+const pct = (x, d = 2) => (x * 100).toFixed(d) + "%";
+const tiles = [
+  ["Total loans (2007-2018)", s.total_loans.toLocaleString(), ""],
+  ["Overall default rate", pct(s.overall_default_rate), ""],
+  ["Champion AUC / KS", s.champion_auc.toFixed(4) + " / " + s.champion_ks.toFixed(4), "blue"],
+  ["Challenger AUC / KS", s.challenger_auc.toFixed(4) + " / " + s.challenger_ks.toFixed(4), "orange"],
+  ["Holdout period", "2016-2018", ""],
+  ["Holdout loans / default rate", s.holdout_n.toLocaleString() + " / " + pct(s.holdout_default_rate), ""],
+];
+document.getElementById("stats-row").innerHTML = tiles.map(
+  ([label, value, cls]) => `<div class="stat-tile"><div class="stat-label">${label}</div><div class="stat-value ${cls}">${value}</div></div>`
+).join("");
+
+// --- 1. vintage backtest curve ---
+const bt = DATA.backtest;
+Plotly.newPlot("chart-backtest", [
+  { x: bt.issue_years, y: bt.actual, name: "Actual (realized)", mode: "lines+markers", line: { color: INK, width: 3 }, marker: { size: 7 } },
+  { x: bt.issue_years, y: bt.champion_predicted, name: "Champion — Predicted", mode: "lines+markers", line: { color: BLUE, width: 2, dash: "dash" }, marker: { size: 6, symbol: "triangle-up-open" } },
+  { x: bt.issue_years, y: bt.challenger_predicted, name: "Challenger — Predicted", mode: "lines+markers", line: { color: ORANGE, width: 2, dash: "dash" }, marker: { size: 6, symbol: "square-open" } },
+], {
+  ...baseLayout,
+  xaxis: { ...baseLayout.xaxis, title: "Issue year (vintage)", dtick: 1 },
+  yaxis: { ...baseLayout.yaxis, title: "Default rate" },
+  shapes: [{ type: "rect", x0: 2015.5, x1: 2018.5, y0: 0, y1: 1, yref: "paper", fillcolor: BASELINE, opacity: 0.18, line: { width: 0 } }],
+  annotations: [{ x: 2017, y: 0.97, yref: "paper", text: "Out-of-time holdout", showarrow: false, font: { color: "#52514e", size: 12 } }],
+}, config);
+
+// --- 2. age-matched vintage curves (2018 highlighted, others togglable) ---
+const years = Object.keys(DATA.age_curve).sort();
+const ageTraces = years.map((y) => {
+  const is2018 = y === "2018";
+  return {
+    x: DATA.age_curve[y].age, y: DATA.age_curve[y].rate, name: y,
+    mode: "lines+markers",
+    line: { color: is2018 ? BLUE : MUTED, width: is2018 ? 4 : 1.4 },
+    marker: { size: is2018 ? 9 : 5 },
+    opacity: is2018 ? 1 : 0.75,
+  };
+});
+Plotly.newPlot("chart-age", ageTraces, {
+  ...baseLayout,
+  xaxis: { ...baseLayout.xaxis, title: "Months on book (fixed loan age)", tickvals: [6, 9, 12] },
+  yaxis: { ...baseLayout.yaxis, title: "Cumulative default rate" },
+  hovermode: "closest",
+  legend: { ...baseLayout.legend, y: -0.22 },
+}, config);
+
+// --- 3. recalibration before/after, champion + challenger ---
+function recalTraces(model, hue) {
+  const d = DATA.recal[model];
+  return [
+    { x: d.decile, y: d.actual, name: "Actual", mode: "lines+markers", line: { color: INK, width: 2.5 }, marker: { size: 6 } },
+    { x: d.decile, y: d.before, name: "Predicted (before)", mode: "lines+markers", line: { color: hue, width: 2, dash: "dash" }, opacity: 0.5, marker: { size: 5, symbol: "triangle-up-open" } },
+    { x: d.decile, y: d.after, name: "Predicted (after)", mode: "lines+markers", line: { color: hue, width: 2.5 }, marker: { size: 6, symbol: "diamond" } },
+  ];
+}
+const recalLayoutBase = {
+  ...baseLayout,
+  xaxis: { ...baseLayout.xaxis, title: "Predicted-risk decile", dtick: 1 },
+  yaxis: { ...baseLayout.yaxis, title: "Default rate" },
+};
+Plotly.newPlot("chart-recal-champion", recalTraces("champion", BLUE), { ...recalLayoutBase, title: { text: "Champion", font: { size: 14 } } }, config);
+Plotly.newPlot("chart-recal-challenger", recalTraces("challenger", ORANGE), { ...recalLayoutBase, title: { text: "Challenger", font: { size: 14 } } }, config);
+</script>
+</body>
+</html>

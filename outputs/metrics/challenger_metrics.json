@@ -1,0 +1,198 @@
+{
+  "model": "challenger_lightgbm",
+  "features": [
+    "grade",
+    "sub_grade",
+    "purpose",
+    "application_type",
+    "disbursement_method",
+    "home_ownership",
+    "verification_status",
+    "addr_state",
+    "zip3",
+    "dti_bucket",
+    "delinq_recency_bucket",
+    "annual_inc_nonpositive_flag",
+    "dti_missing_flag",
+    "dti_invalid_flag",
+    "dti_capped_flag",
+    "emp_length_missing",
+    "credit_hist_negative_flag",
+    "revol_util_missing",
+    "pub_rec_bankruptcies_missing",
+    "funded_amnt",
+    "term_months",
+    "int_rate",
+    "installment",
+    "annual_inc",
+    "loan_to_income",
+    "dti_clean",
+    "emp_length_years",
+    "credit_hist_months",
+    "open_acc",
+    "total_acc",
+    "revol_bal",
+    "revol_util_raw",
+    "delinq_2yrs",
+    "inq_last_6mths",
+    "pub_rec",
+    "pub_rec_bankruptcies",
+    "mths_since_last_delinq"
+  ],
+  "n_features": 37,
+  "best_n_estimators": 104,
+  "n_train": 825546,
+  "n_holdout": 480812,
+  "train_default_rate": 0.18463538070561786,
+  "holdout_default_rate": 0.22881916424714857,
+  "auc": 0.7054278244860666,
+  "ks_statistic": 0.2991379299658532,
+  "calibration_by_decile": [
+    {
+      "decile": 1,
+      "n": 48082,
+      "avg_predicted": 0.04134502657361535,
+      "actual_default_rate": 0.048500478349486294
+    },
+    {
+      "decile": 2,
+      "n": 48081,
+      "avg_predicted": 0.07209793298534885,
+      "actual_default_rate": 0.09055552089182838
+    },
+    {
+      "decile": 3,
+      "n": 48081,
+      "avg_predicted": 0.09760626440370478,
+      "actual_default_rate": 0.1270772238514174
+    },
+    {
+      "decile": 4,
+      "n": 48081,
+      "avg_predicted": 0.12110390780186724,
+      "actual_default_rate": 0.16110313845385912
+    },
+    {
+      "decile": 5,
+      "n": 48081,
+      "avg_predicted": 0.145565478427525,
+      "actual_default_rate": 0.19496266716582433
+    },
+    {
+      "decile": 6,
+      "n": 48081,
+      "avg_predicted": 0.17247298821559331,
+      "actual_default_rate": 0.23138037894386557
+    },
+    {
+      "decile": 7,
+      "n": 48081,
+      "avg_predicted": 0.20392776773722135,
+      "actual_default_rate": 0.2700858967159585
+    },
+    {
+      "decile": 8,
+      "n": 48081,
+      "avg_predicted": 0.24336534268149104,
+      "actual_default_rate": 0.3118279569892473
+    },
+    {
+      "decile": 9,
+      "n": 48081,
+      "avg_predicted": 0.30203442929939334,
+      "actual_default_rate": 0.37199725463280714
+    },
+    {
+      "decile": 10,
+      "n": 48082,
+      "avg_predicted": 0.43559752314032874,
+      "actual_default_rate": 0.4806996381182147
+    }
+  ],
+  "drift_by_holdout_year": [
+    {
+      "issue_year": 2016,
+      "n": 274711,
+      "avg_predicted": 0.1835199165791027,
+      "actual_default_rate": 0.2427241719479744,
+      "gap": 0.05920425536887172
+    },
+    {
+      "issue_year": 2017,
+      "n": 158910,
+      "avg_predicted": 0.18604811703349203,
+      "actual_default_rate": 0.22899125291045247,
+      "gap": 0.04294313587696044
+    },
+    {
+      "issue_year": 2018,
+      "n": 47191,
+      "avg_predicted": 0.17492477488780572,
+      "actual_default_rate": 0.14729503507024644,
+      "gap": -0.027629739817559285
+    }
+  ],
+  "top_feature_importance": [
+    {
+      "feature": "sub_grade",
+      "gain_importance": 378857.2902164459
+    },
+    {
+      "feature": "zip3",
+      "gain_importance": 159385.36125564575
+    },
+    {
+      "feature": "grade",
+      "gain_importance": 138018.41038513184
+    },
+    {
+      "feature": "term_months",
+      "gain_importance": 102645.73986816406
+    },
+    {
+      "feature": "int_rate",
+      "gain_importance": 40539.86046409607
+    },
+    {
+      "feature": "loan_to_income",
+      "gain_importance": 27244.28922843933
+    },
+    {
+      "feature": "dti_clean",
+      "gain_importance": 27223.621433258057
+    },
+    {
+      "feature": "home_ownership",
+      "gain_importance": 24055.157833099365
+    },
+    {
+      "feature": "annual_inc",
+      "gain_importance": 11944.124305725098
+    },
+    {
+      "feature": "addr_state",
+      "gain_importance": 9470.175163269043
+    },
+    {
+      "feature": "open_acc",
+      "gain_importance": 6806.140138626099
+    },
+    {
+      "feature": "emp_length_missing",
+      "gain_importance": 6155.09698677063
+    },
+    {
+      "feature": "revol_bal",
+      "gain_importance": 6014.8344802856445
+    },
+    {
+      "feature": "inq_last_6mths",
+      "gain_importance": 5176.16170501709
+    },
+    {
+      "feature": "emp_length_years",
+      "gain_importance": 3939.0137901306152
+    }
+  ],
+  "vintage_leakage_check": "CONFIRMED: no vintage/calendar column (['earliest_cr_line_date', 'issue_d', 'issue_date', 'issue_year', 'issue_yq']) and no leakage-list column present in the 37-feature challenger set."
+}

@@ -1,0 +1,272 @@
+{
+  "champion": {
+    "vintage_shifts_logit_space": {
+      "2016": 0.3299109595334071,
+      "2017": 0.24114707446527572,
+      "2018": -0.2030879724436041
+    },
+    "auc_before": 0.6812901564092892,
+    "auc_after": 0.6865118413185113,
+    "ks_before": 0.26586129985610213,
+    "ks_after": 0.2713155581223556,
+    "calibration_before": [
+      {
+        "decile": 1,
+        "n": 48118,
+        "avg_predicted": 0.050606613806179666,
+        "actual_default_rate": 0.06577580115549275
+      },
+      {
+        "decile": 2,
+        "n": 48068,
+        "avg_predicted": 0.07506448623545615,
+        "actual_default_rate": 0.09738287426146293
+      },
+      {
+        "decile": 3,
+        "n": 48105,
+        "avg_predicted": 0.10942010739522916,
+        "actual_default_rate": 0.15306101236877664
+      },
+      {
+        "decile": 4,
+        "n": 48093,
+        "avg_predicted": 0.1266645271717406,
+        "actual_default_rate": 0.16189466242488512
+      },
+      {
+        "decile": 5,
+        "n": 48039,
+        "avg_predicted": 0.15558173542117618,
+        "actual_default_rate": 0.1976102749849081
+      },
+      {
+        "decile": 6,
+        "n": 48072,
+        "avg_predicted": 0.1890001239359875,
+        "actual_default_rate": 0.24752454651356298
+      },
+      {
+        "decile": 7,
+        "n": 48126,
+        "avg_predicted": 0.21693152629312493,
+        "actual_default_rate": 0.27438390890578895
+      },
+      {
+        "decile": 8,
+        "n": 48034,
+        "avg_predicted": 0.24589322206429828,
+        "actual_default_rate": 0.29385435316650704
+      },
+      {
+        "decile": 9,
+        "n": 48078,
+        "avg_predicted": 0.2971123935417719,
+        "actual_default_rate": 0.34780980906027703
+      },
+      {
+        "decile": 10,
+        "n": 48079,
+        "avg_predicted": 0.40072793382422545,
+        "actual_default_rate": 0.44905260092763993
+      }
+    ],
+    "calibration_after": [
+      {
+        "decile": 1,
+        "n": 48094,
+        "avg_predicted": 0.06158990257685209,
+        "actual_default_rate": 0.06094315299205722
+      },
+      {
+        "decile": 2,
+        "n": 48073,
+        "avg_predicted": 0.09082687733960602,
+        "actual_default_rate": 0.09591662679674662
+      },
+      {
+        "decile": 3,
+        "n": 48109,
+        "avg_predicted": 0.1364527809840269,
+        "actual_default_rate": 0.148641626306928
+      },
+      {
+        "decile": 4,
+        "n": 48067,
+        "avg_predicted": 0.15830224881773722,
+        "actual_default_rate": 0.16212786319096262
+      },
+      {
+        "decile": 5,
+        "n": 48066,
+        "avg_predicted": 0.19061822001265663,
+        "actual_default_rate": 0.19897640743977033
+      },
+      {
+        "decile": 6,
+        "n": 48084,
+        "avg_predicted": 0.22933622024768535,
+        "actual_default_rate": 0.23970551534814075
+      },
+      {
+        "decile": 7,
+        "n": 48084,
+        "avg_predicted": 0.2625741943983269,
+        "actual_default_rate": 0.27181598868646534
+      },
+      {
+        "decile": 8,
+        "n": 48075,
+        "avg_predicted": 0.2985918586566213,
+        "actual_default_rate": 0.29784711388455537
+      },
+      {
+        "decile": 9,
+        "n": 48082,
+        "avg_predicted": 0.35489795641186067,
+        "actual_default_rate": 0.3570774926167797
+      },
+      {
+        "decile": 10,
+        "n": 48078,
+        "avg_predicted": 0.4695542950339888,
+        "actual_default_rate": 0.45519780356920003
+      }
+    ]
+  },
+  "challenger": {
+    "vintage_shifts_logit_space": {
+      "2016": 0.3548774674138204,
+      "2017": 0.2618800057399384,
+      "2018": -0.20485745126530586
+    },
+    "auc_before": 0.7054278244860666,
+    "auc_after": 0.7094982098091858,
+    "ks_before": 0.2991379299658532,
+    "ks_after": 0.3047082216949449,
+    "calibration_before": [
+      {
+        "decile": 1,
+        "n": 48082,
+        "avg_predicted": 0.04134502657361535,
+        "actual_default_rate": 0.048500478349486294
+      },
+      {
+        "decile": 2,
+        "n": 48081,
+        "avg_predicted": 0.07209793298534885,
+        "actual_default_rate": 0.09055552089182838
+      },
+      {
+        "decile": 3,
+        "n": 48081,
+        "avg_predicted": 0.09760626440370478,
+        "actual_default_rate": 0.1270772238514174
+      },
+      {
+        "decile": 4,
+        "n": 48081,
+        "avg_predicted": 0.12110390780186724,
+        "actual_default_rate": 0.16110313845385912
+      },
+      {
+        "decile": 5,
+        "n": 48081,
+        "avg_predicted": 0.145565478427525,
+        "actual_default_rate": 0.19496266716582433
+      },
+      {
+        "decile": 6,
+        "n": 48081,
+        "avg_predicted": 0.17247298821559331,
+        "actual_default_rate": 0.23138037894386557
+      },
+      {
+        "decile": 7,
+        "n": 48081,
+        "avg_predicted": 0.20392776773722135,
+        "actual_default_rate": 0.2700858967159585
+      },
+      {
+        "decile": 8,
+        "n": 48081,
+        "avg_predicted": 0.24336534268149104,
+        "actual_default_rate": 0.3118279569892473
+      },
+      {
+        "decile": 9,
+        "n": 48081,
+        "avg_predicted": 0.30203442929939334,
+        "actual_default_rate": 0.37199725463280714
+      },
+      {
+        "decile": 10,
+        "n": 48082,
+        "avg_predicted": 0.43559752314032874,
+        "actual_default_rate": 0.4806996381182147
+      }
+    ],
+    "calibration_after": [
+      {
+        "decile": 1,
+        "n": 48082,
+        "avg_predicted": 0.05149493038704239,
+        "actual_default_rate": 0.046295911151782373
+      },
+      {
+        "decile": 2,
+        "n": 48081,
+        "avg_predicted": 0.09034085307588596,
+        "actual_default_rate": 0.08920363553170692
+      },
+      {
+        "decile": 3,
+        "n": 48081,
+        "avg_predicted": 0.12346279662781036,
+        "actual_default_rate": 0.12445664607641271
+      },
+      {
+        "decile": 4,
+        "n": 48081,
+        "avg_predicted": 0.1527535178744545,
+        "actual_default_rate": 0.15860735009671179
+      },
+      {
+        "decile": 5,
+        "n": 48081,
+        "avg_predicted": 0.18264783514863,
+        "actual_default_rate": 0.1929660364801065
+      },
+      {
+        "decile": 6,
+        "n": 48081,
+        "avg_predicted": 0.21509690556377017,
+        "actual_default_rate": 0.22851022233314616
+      },
+      {
+        "decile": 7,
+        "n": 48081,
+        "avg_predicted": 0.2527219761946536,
+        "actual_default_rate": 0.27035627378798277
+      },
+      {
+        "decile": 8,
+        "n": 48081,
+        "avg_predicted": 0.29920945195068466,
+        "actual_default_rate": 0.31690272664878016
+      },
+      {
+        "decile": 9,
+        "n": 48081,
+        "avg_predicted": 0.36544272277193224,
+        "actual_default_rate": 0.3720388511054263
+      },
+      {
+        "decile": 10,
+        "n": 48082,
+        "avg_predicted": 0.507642100708648,
+        "actual_default_rate": 0.48885237718896885
+      }
+    ]
+  }
+}
